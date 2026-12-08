@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #050505;
+  --bg-surface: #141414;
+  --text-heading: #f4f1eb;
+  --text-body: #b8b6b2;
+  --accent-yellow: #e5a900;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
+  --color-accent: var(--accent-yellow);
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--bg-canvas);
+  color: var(--text-heading);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent-yellow);
+  color: var(--bg-canvas);
+}
+
+/* Unified 1px underline reveal for navigation links and plain-text CTAs */
+.editorial-nav-link,
+.cta-text-link {
+  text-decoration: none;
+  border-bottom: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.editorial-nav-link,
+.cta-underline-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 4px;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.cta-underline-label {
+  gap: 0.5rem;
+}
+
+.editorial-nav-link::after,
+.cta-underline-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-yellow);
+  pointer-events: none;
+  transform: translateZ(0) scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.editorial-nav-link:hover::after,
+.editorial-nav-link:focus-visible::after,
+.editorial-nav-link:active::after,
+.cta-text-link:hover .cta-underline-label::after,
+.cta-text-link:focus-visible .cta-underline-label::after,
+.cta-text-link:active .cta-underline-label::after {
+  transform: translateZ(0) scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-nav-link::after,
+  .cta-underline-label::after {
+    transition: none;
+  }
+}
