@@ -3,6 +3,13 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ActionControl, NavItem } from "@/components/ActionControl";
+
+/** "/about/" and "/about" are the same page; section links ("/#…") are never "active". */
+function isSamePath(href, pathname) {
+  if (href.includes("#")) return false;
+  const strip = (p) => (p.length > 1 ? p.replace(/\/$/, "") : p);
+  return strip(href) === strip(pathname);
+}
 import BrandWordmark from "@/components/BrandWordmark";
 
 function ActiveDot() {
@@ -61,7 +68,7 @@ export default function DesktopNav({ brand, links, letsTalk }) {
           >
             <ul className="flex flex-col items-end gap-[18px] xl:gap-5">
               {links.map((item) => {
-                const isActive = Boolean(item.href && item.href === pathname);
+                const isActive = Boolean(item.href && isSamePath(item.href, pathname));
                 return (
                   <li key={item.id} className="relative flex items-center">
                     {isActive ? <ActiveDot /> : null}
@@ -84,11 +91,10 @@ export default function DesktopNav({ brand, links, letsTalk }) {
       <header
         aria-hidden={!isStickyVisible}
         inert={!isStickyVisible}
-        className={`fixed inset-x-0 top-0 z-50 hidden border-b border-white/10 bg-[#050505]/95 backdrop-blur-sm transition-[opacity,transform] duration-[250ms] ease-out motion-reduce:transition-none lg:block ${
-          isStickyVisible
+        className={`fixed inset-x-0 top-0 z-50 hidden border-b border-white/10 bg-[#050505]/95 backdrop-blur-sm transition-[opacity,transform] duration-[250ms] ease-out motion-reduce:transition-none lg:block ${isStickyVisible
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-full opacity-0"
-        }`}
+          }`}
       >
         <div className="mx-auto flex h-[64px] max-w-[1360px] items-center justify-between gap-8 px-12">
           <BrandWordmark
@@ -100,7 +106,7 @@ export default function DesktopNav({ brand, links, letsTalk }) {
           <nav aria-label="Sticky primary">
             <ul className="flex items-center gap-7">
               {links.map((item) => {
-                const isActive = Boolean(item.href && item.href === pathname);
+                const isActive = Boolean(item.href && isSamePath(item.href, pathname));
                 return (
                   <li key={item.id} className="relative flex items-center">
                     {isActive ? <ActiveDot /> : null}

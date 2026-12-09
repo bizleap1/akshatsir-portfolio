@@ -2,6 +2,8 @@
 const nextConfig = {
   /* config options here */
   devIndicators: false,
+  // URLs end in "/" (/about/, /speaking/) — matches canonicals and the sitemap.
+  trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
   images: {

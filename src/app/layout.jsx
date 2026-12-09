@@ -1,5 +1,6 @@
 import { Barlow_Condensed, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, images, person, summary } from "@/data/site";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -15,22 +16,47 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
+const defaultTitle = `${person.name} – Co-Founder & CEO, ${person.company} | ${person.city}`;
+
+/** Site-wide defaults. Each page overrides title, description and canonical. */
 export const metadata = {
-  title: "Akshat Soni — Co-Founder & CEO, Bizleap",
-  description:
-    "Personal portfolio of Akshat Soni, Co-Founder & CEO of Bizleap. Focused on sales, marketing and business growth.",
-  openGraph: {
-    title: "Akshat Soni — Co-Founder & CEO, Bizleap",
-    description:
-      "Building Bizleap at the intersection of business, marketing and digital experiences.",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: { default: defaultTitle, template: `%s | ${person.name}` },
+  description: summary.short,
+  applicationName: person.name,
+  authors: [{ name: person.name, url: SITE_URL }],
+  creator: person.name,
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: person.name,
+    title: defaultTitle,
+    description: summary.short,
+    url: "/",
+    images: [{ url: images.og, width: images.ogWidth, height: images.ogHeight, alt: `${person.name}, ${person.jobTitle} of ${person.company}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: summary.short,
+    images: [images.og],
+  },
+};
+
+export const viewport = {
+  themeColor: "#050505",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${barlowCondensed.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#050505] font-sans text-[#F4F1EB]">
