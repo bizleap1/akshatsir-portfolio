@@ -47,8 +47,7 @@ export const whatsappNumber = '919307198119';
 
 export const social = {
   linkedin: 'https://www.linkedin.com/in/theakshatsoni/',
-  /** TODO: add Akshat sir's Instagram profile URL (leave '' to hide it everywhere) */
-  instagram: '',
+  instagram: 'https://www.instagram.com/akshatsoni.in/',
   bizleap: BIZLEAP_URL + '/',
   /** Bizleap's own LinkedIn company page (used as the organisation's sameAs, not the person's). */
   bizleapLinkedin: 'https://www.linkedin.com/company/bizleapinc',

@@ -79,7 +79,7 @@ export const Contact = () => {
               {[
                 { label: 'Email', value: email, link: `mailto:${email}` },
                 { label: 'Phone', value: phone, link: phoneHref },
-                { label: 'Instagram', value: 'Instagram', link: social.instagram },
+                { label: 'Instagram', value: '@akshatsoni.in', link: social.instagram },
                 { label: 'LinkedIn', value: 'Akshat Soni', link: social.linkedin },
                 { label: 'Bizleap', value: 'bizleap.in', link: social.bizleap },
               ].filter((item) => item.link).map((item, i) => (
