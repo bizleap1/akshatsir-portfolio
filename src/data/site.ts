@@ -39,7 +39,7 @@ export const cofounder = {
   url: 'https://kaushalbanginwar.in/',
 } as const;
 
-export const email = 'akshat12soni@gmail.com';
+export const email = 'akshat@bizleap.in';
 export const phone = '+91 93071 98119';
 export const phoneHref = 'tel:+919307198119';
 /** WhatsApp number for click-to-chat links (country code, no plus or spaces). */
