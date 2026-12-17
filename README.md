@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Akshat Soni — portfolio
 
-## Getting Started
-
-First, run the development server:
+React 19 + TypeScript + Vite + Tailwind v4 (GSAP / Framer Motion animations).
+Live at **https://theakshatsoni.com**.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # local dev server
+npm run build      # type-check + production build + SEO prerender (see below)
+npm run preview    # serve the built site locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How the SEO layer works
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Every page is **pre-rendered to real static HTML** at build time, so search engines, social-share
+scrapers and AI crawlers (most of which do not run JavaScript) receive the full content, the page's own
+title/description/canonical, Open Graph + Twitter tags and JSON-LD structured data.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Piece | Where |
+|---|---|
+| All facts (name, role, numbers, links, canonical host) | `src/data/site.ts` — **edit numbers here only** |
+| Per-page title, description, canonical | `src/seo/routes.ts` |
+| JSON-LD (Person, Organization, WebSite, ProfilePage, FAQPage, BreadcrumbList) | `src/seo/schema.ts` |
+| `<head>` tags | `src/seo/head.ts` |
+| Pages | `src/pages/` (`Home`, `AboutPage`, `SpeakingPage`, `CaseStudiesPage`, `NotFoundPage`) |
+| FAQ shown on /about/ and mirrored in FAQPage schema | `src/data/faq.ts` |
+| Prerender + `sitemap.xml` + `404.html` | `scripts/prerender.mjs` (runs after `vite build`) |
+| `robots.txt`, `llms.txt`, `site.webmanifest` | `public/` |
 
-## Learn More
+`npm run build` prints one line per page (`h1:1 words:… title:… desc:…`) and warns if a page has no/duplicate
+`<h1>`, too little text, or a title/description of the wrong length.
+If the prerender step fails the build still succeeds (the site works as a normal SPA) but prints a loud warning;
+use `SEO_STRICT=1 npm run build` in CI to fail instead.
 
-To learn more about Next.js, take a look at the following resources:
+### Adding a page
+1. Add the page component in `src/pages/`.
+2. Add a route (path, title, description) in `src/seo/routes.ts` and a `case` in `src/App.tsx`.
+3. Build — it appears in `dist/`, `sitemap.xml` and gets its own metadata automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding proof to case studies
+`src/data/caseStudies.ts` accepts optional `results: string[]` and `quote: { text, author }` per study.
+They render on `/case-studies/` automatically. Real numbers + client quotes are the strongest ranking/conversion asset.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Images
+All site images live in `public/`. The hero uses `akshat-hero-cutout.webp` (transparent background),
+the About section `akshat-soni-profile.webp`, and the share card `og-image.jpg` (1200×630).
+TODO: add a real on-stage photo (`akshat-soni-speaking.webp`) and photos for HiTech Study Circle and QuickBites.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## After deploying (one-time, not code)
+1. Make **one** host canonical (`SITE_URL` in `src/data/site.ts`, currently the non-www `theakshatsoni.com`) and
+   301-redirect the other (`www`) to it in your hosting/DNS settings.
+2. Google Search Console → add the property → submit `https://theakshatsoni.com/sitemap.xml` → URL Inspection →
+   *Request indexing* for `/`, `/about/`, `/case-studies/`, `/speaking/`.
+3. Bing Webmaster Tools → import from Search Console (Bing powers several AI search products).
+4. Make sure your LinkedIn, Instagram and bizleap.in all link back to this site and use the same name,
+   role and numbers (see `src/data/site.ts`).

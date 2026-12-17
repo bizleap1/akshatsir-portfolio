@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+
+  <!-- Icons (Google wants a favicon that is a multiple of 48px) -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Google Fonts: only the 3 families the site actually uses (Anton, Inter, Dancing Script); loaded without blocking first paint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@500;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@500;700&display=swap">
+  </noscript>
+
+  <!--
+      SEO block (title, description, canonical, Open Graph, Twitter, JSON-LD).
+      `npm run build` regenerates this block for every page from src/seo/* + src/data/site.ts (scripts/prerender.mjs).
+      The copy below is only a fallback for the home page if that step is ever skipped.
+    -->
+  <!--seo:start-->
+  <title>Akshat Soni – Co-Founder &amp; CEO, Bizleap | Nagpur</title>
+  <meta name="description"
+    content="Akshat Soni is the co-founder &amp; CEO of Bizleap, a digital marketing and technology agency in Nagpur. Case studies, speaking and ventures." />
+  <meta name="author" content="Akshat Soni" />
+  <link rel="canonical" href="https://theakshatsoni.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Akshat Soni" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Akshat Soni – Co-Founder &amp; CEO, Bizleap | Nagpur" />
+  <meta property="og:description"
+    content="Akshat Soni is the co-founder &amp; CEO of Bizleap, a digital marketing and technology agency in Nagpur. Case studies, speaking and ventures." />
+  <meta property="og:url" content="https://theakshatsoni.com/" />
+  <meta property="og:image" content="https://theakshatsoni.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Akshat Soni – Co-Founder &amp; CEO of Bizleap" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Akshat Soni – Co-Founder &amp; CEO, Bizleap | Nagpur" />
+  <meta name="twitter:description"
+    content="Akshat Soni is the co-founder &amp; CEO of Bizleap, a digital marketing and technology agency in Nagpur. Case studies, speaking and ventures." />
+  <meta name="twitter:image" content="https://theakshatsoni.com/og-image.jpg" />
+  <!--seo:end-->
+</head>
+
+<body>
+  <div id="root"><!--app-html--></div>
+  <!--seo-fallback:start-->
+  <noscript>
+    <main
+      style="max-width:720px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;line-height:1.6;color:#f5f3ee">
+      <h1>Akshat Soni – Co-Founder &amp; CEO of Bizleap</h1>
+      <p>Akshat Soni is an entrepreneur from Nagpur, Maharashtra, India, and the co-founder &amp; CEO of Bizleap,
+        a full-service digital marketing and technology agency he co-founded with Kaushal Banginwar. He leads a team of
+        35+ professionals who have worked with 350+ brands across 5 Indian states, has spoken at ICAI, IIM Nagpur and
+        Symbiosis Pune, and represented India at Gulf EXPO 2026 in Dubai.</p>
+      <ul>
+        <li><a href="/about/">About Akshat Soni</a></li>
+        <li><a href="/case-studies/">Case studies</a></li>
+        <li><a href="/speaking/">Public speaking</a></li>
+        <li><a href="https://bizleap.in/" rel="noopener">Bizleap</a></li>
+        <li><a href="https://www.linkedin.com/in/theakshatsoni/" rel="me noopener">LinkedIn</a></li>
+      </ul>
+    </main>
+  </noscript>
+  <!--seo-fallback:end-->
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
